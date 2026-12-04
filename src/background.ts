@@ -11,8 +11,11 @@ import {
   type SiteState
 } from "~lib/auth"
 import { loadState, resetState, saveState } from "~lib/state"
+import { installKoreaBackground } from "~lib/korea/background"
 
 export {}
+
+installKoreaBackground()
 
 type Msg =
   | { type: "register"; qrJson: string }
@@ -129,6 +132,8 @@ async function handle(msg: Msg): Promise<Reply> {
 }
 
 chrome.runtime.onMessage.addListener((message: Msg, sender, sendResponse) => {
+  // Korea's coordinator owns its own asynchronous message channel.
+  if (typeof message?.type === "string" && (message.type as string).startsWith("korea")) return
   if (message.type === "exec-login-proc-mfa") {
     const tabId = sender.tab?.id
     if (tabId == null) {

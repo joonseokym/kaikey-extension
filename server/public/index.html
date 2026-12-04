@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaikey 승인</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<main>
+  <p class="brand">KAIKEY</p>
+  <h1>KAIST 로그인 승인</h1>
+  <p>KAIST 로그인 화면에 표시된 두 자리 숫자를 입력하세요.</p>
+  <form id="approve-form">
+    <label for="token">접속 키</label>
+    <input id="token" type="password" autocomplete="current-password" required placeholder="맥 미니에서 발급한 접속 키">
+    <label class="remember"><input id="remember" type="checkbox"> 이 탭을 닫을 때까지 접속 키 기억</label>
+    <label for="digits">로그인 화면의 숫자</label>
+    <input id="digits" type="text" inputmode="numeric" pattern="[0-9]{2}" minlength="2" maxlength="2" autocomplete="off" required placeholder="00">
+    <button id="submit" type="submit">이 로그인 승인</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note">직접 시작한 로그인만 승인하세요. 접속 키는 비밀번호 관리자에 저장할 수 있습니다.</p>
+</main>
+</html>

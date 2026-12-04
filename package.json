@@ -2,15 +2,24 @@
   "name": "kaikey",
   "displayName": "Kaikey",
   "version": "0.2.0",
-  "description": "Kaikey 2FA helper extension",
+  "description": "KAIST push authentication and Korea University email OTP helper",
   "author": "andyye",
   "scripts": {
     "dev": "plasmo dev",
     "dev:firefox": "plasmo dev --target=firefox-mv3",
+    "dev:safari": "plasmo dev --target=safari-mv3",
     "build": "plasmo build",
     "build:firefox": "plasmo build --target=firefox-mv3",
+    "build:safari": "plasmo build --target=safari-mv3",
     "package": "plasmo package",
-    "package:firefox": "plasmo package --target=firefox-mv3"
+    "package:firefox": "plasmo package --target=firefox-mv3",
+    "package:safari": "plasmo package --target=safari-mv3",
+    "project:safari": "node scripts/create-safari-project.mjs",
+    "server:build": "node scripts/build-server.mjs",
+    "server:package": "node scripts/package-server.mjs",
+    "server": "node server/cli.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@plasmohq/storage": "^1.13.0",
@@ -41,7 +50,10 @@
     "name": "Kaikey",
     "host_permissions": [
       "https://sso.kaist.ac.kr/*",
-      "https://klms.kaist.ac.kr/*"
+      "https://klms.kaist.ac.kr/*",
+      "https://sso.korea.ac.kr/*",
+      "https://mail.daum.net/*",
+      "https://mail.kakao.com/*"
     ],
     "permissions": [
       "storage",

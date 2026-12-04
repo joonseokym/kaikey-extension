@@ -1,5 +1,9 @@
 # Kaikey
 
+Korea University email OTP automation for Daum/Kakao Mail is also available
+in the **고려대 이메일 OTP** popup tab. See [설치·설정·검증 범위](docs/KOREA-OTP.md).
+KAIST's existing QR registration and push authentication remain in the **KAIST** tab.
+
 A Chrome/Chromium browser extension that handles the KAIST SSO 2FA push
 authenticator inside the browser, so you don't have to reach for your phone
 every time you log in.
@@ -93,7 +97,40 @@ with `xpinstall.signatures.required=false`, then package with
 `pnpm dlx web-ext build --source-dir=build/firefox-mv3-prod` and install
 the resulting `.zip` (renamed to `.xpi`).
 
+### 4. Safari (macOS)
+
+Build the standalone Safari Web Extension resources with:
+
+```sh
+pnpm install
+pnpm build:safari
+```
+
+The unpacked extension is written to `build/safari-mv3-prod`. On versions of
+Safari that support temporary extension folders, enable Safari's developer
+features and load that directory for local testing.
+
+For the normal macOS app wrapper used to run or distribute a Safari Web
+Extension, install the full Xcode app and run:
+
+```sh
+pnpm project:safari
+```
+
+This rebuilds the Safari resources and creates a Swift/macOS Xcode project in
+`build/safari-xcode`. Open the generated `.xcodeproj`, choose your signing
+team, and run the containing app. The command uses Apple's current
+`safari-web-extension-packager` and falls back to the older
+`safari-web-extension-converter` name when necessary.
+
 ## Setup
+
+To approve logins from other devices without keeping this MacBook or Safari
+open, run the optional personal approval server on an always-on Mac mini.
+It reuses an encrypted Kaikey export. Send the displayed two-digit number to
+your paired Telegram bot to approve, or use the optional web approval page.
+Telegram mode needs no Tailscale or extension on the device you log in from.
+See [맥 미니 서버 설치](docs/KAIST-SERVER.md).
 
 1. Click the Kaikey icon to open the popup.
 2. Click "Open registration page" and complete the KAIST 2FA registration
@@ -121,6 +158,11 @@ loopback connections.
 
 For Firefox, use `pnpm dev:firefox` / `pnpm build:firefox`, which emit
 `build/firefox-mv3-dev` and `build/firefox-mv3-prod` respectively.
+
+For Safari, use `pnpm dev:safari` / `pnpm build:safari`, which emit
+`build/safari-mv3-dev` and `build/safari-mv3-prod` respectively. Use
+`pnpm package:safari` when a ZIP of the standalone Web Extension resources is
+needed, or `pnpm project:safari` to create the macOS Xcode wrapper.
 
 ## Project layout
 
